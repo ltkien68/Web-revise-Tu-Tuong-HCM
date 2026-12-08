@@ -6,6 +6,19 @@ Hướng dẫn cho Claude (và mọi người đóng góp) khi làm việc trong
 
 **Web ôn Tư Tưởng Hồ Chí Minh**: ứng dụng web giúp ôn tập môn Tư tưởng Hồ Chí Minh.
 
+## Mục tiêu sản phẩm
+
+Giúp người học ôn đủ các câu tự luận trong đề cương **chỉ trong 2 ngày**, bằng cách **gợi nhớ chủ động** thay vì đọc lại giáo trình.
+
+## Tính năng bắt buộc
+
+1. **Đáp án mẫu + đục lỗ 3 mức**: mỗi câu hiển thị đáp án mẫu đầy đủ, có thể ẩn (đục lỗ) theo 3 mức để người học tự nhớ dần các ý chính.
+2. **Thẻ ghi nhớ lật (flashcard)**: ôn nhanh khung ý của từng câu.
+3. **Trắc nghiệm**: giúp ghi nhớ nội dung chính của các câu hỏi.
+4. **Responsive**: dùng tốt trên cả điện thoại và máy tính; chữ tiếng Việt hiển thị rõ dấu (chọn font hỗ trợ đầy đủ tiếng Việt, DB dùng `utf8mb4`).
+5. **Nội dung tách khỏi giao diện**: thay hoặc thêm câu hỏi, đáp án mà không phải sửa giao diện (nội dung lưu trong DB/file dữ liệu, giao diện chỉ đọc và hiển thị).
+6. **Tài khoản**: đăng ký, đăng nhập đơn giản bằng tên tài khoản và mật khẩu (mật khẩu phải được hash, không lưu dạng thô).
+
 ## Công nghệ (bắt buộc)
 
 | Tầng | Công nghệ |
