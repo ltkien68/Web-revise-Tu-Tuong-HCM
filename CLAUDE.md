@@ -12,54 +12,44 @@ Giúp người học ôn đủ các câu tự luận trong đề cương **chỉ
 
 ## Tính năng bắt buộc
 
-1. **Đáp án mẫu + đục lỗ 3 mức**: mỗi câu hiển thị đáp án mẫu đầy đủ, có thể ẩn (đục lỗ) theo 3 mức để người học tự nhớ dần các ý chính.
-2. **Thẻ ghi nhớ lật (flashcard)**: ôn nhanh khung ý của từng câu.
-3. **Trắc nghiệm**: giúp ghi nhớ nội dung chính của các câu hỏi.
-4. **Responsive**: dùng tốt trên cả điện thoại và máy tính; chữ tiếng Việt hiển thị rõ dấu (chọn font hỗ trợ đầy đủ tiếng Việt, DB dùng `utf8mb4`).
-5. **Nội dung tách khỏi giao diện**: thay hoặc thêm câu hỏi, đáp án mà không phải sửa giao diện (nội dung lưu trong DB/file dữ liệu, giao diện chỉ đọc và hiển thị).
-6. **Tài khoản**: đăng ký, đăng nhập đơn giản bằng tên tài khoản và mật khẩu (mật khẩu phải được hash, không lưu dạng thô).
+1. **Đáp án mẫu + đục lỗ 3 mức**: mức 1 ẩn từ khóa, mức 2 chỉ còn khung ý, mức 3 chỉ còn đề mục lớn. Ở mức 1 người học chọn **chạm để hiện** hoặc **gõ để chấm**.
+2. **Thẻ ghi nhớ lật (flashcard)**: mặt trước đề bài, mặt sau khung ý.
+3. **Bảng tiến độ 2 ngày**: người học tự chấm Quên / Nhớ mờ / Thuộc cho từng câu.
+4. **Responsive**: dùng tốt trên cả điện thoại và máy tính; font hỗ trợ đầy đủ tiếng Việt.
+5. **Nội dung tách khỏi giao diện**: nội dung nằm trong file Word và `content/keywords.json`, giao diện chỉ đọc `questions.json`.
+6. **Không cần tài khoản, không database**: chỉ cần link là học được; tiến độ lưu `localStorage` của trình duyệt.
 
-## Công nghệ (bắt buộc)
+(Đã bỏ trắc nghiệm, tài khoản và MySQL theo quyết định ngày 08/12/2026.)
+
+## Công nghệ
 
 | Tầng | Công nghệ |
 |------|-----------|
-| Frontend | React |
-| Backend | Node.js |
-| Database | MySQL (quản lý qua phpMyAdmin) |
+| Frontend | React + Vite (web tĩnh) |
+| Nội dung | File Word -> `scripts/build_content.py` (Python, chỉ thư viện chuẩn) -> JSON |
+| Triển khai | GitHub Pages qua GitHub Actions (`.github/workflows/deploy.yml`) |
 
-Không tự ý đổi sang framework/ngôn ngữ/CSDL khác nếu chưa được đồng ý.
+Không tự ý thêm backend, database hay framework khác nếu chưa được đồng ý.
 
-## Kiến trúc: mô hình MVC
+## Cập nhật nội dung
 
-Code phải tổ chức theo MVC để dễ bảo trì và mở rộng.
+1. Sửa `content/dap-an.docx` (giữ các style: Heading1 "Câu N", style `question` cho đề bài, Heading2 đề mục, Heading3 ý nhỏ, List Paragraph gạch đầu dòng).
+2. Thêm/bớt từ khóa trong `content/keywords.json` (chép đúng y chữ) hoặc in đậm chữ đó trong Word.
+3. Chạy `npm run content` trong `frontend/`. Script báo lỗi nếu có từ khóa không tìm thấy.
 
-- **Model**: làm việc với MySQL (định nghĩa bảng, truy vấn, xử lý dữ liệu). Không chứa logic HTTP.
-- **View**: giao diện React ở frontend (và định dạng dữ liệu trả về nếu cần). Không truy cập DB trực tiếp.
-- **Controller**: nhận request, gọi Model, trả response. Giữ mỏng; logic nghiệp vụ phức tạp tách ra `services/`.
-- **Routes**: chỉ khai báo endpoint và gắn với controller tương ứng.
-
-Cấu trúc thư mục gợi ý:
+## Cấu trúc thư mục
 
 ```
-backend/
-  src/
-    config/        # cấu hình kết nối DB, biến môi trường
-    models/        # Model: truy vấn MySQL
-    controllers/   # Controller: xử lý request/response
-    services/      # logic nghiệp vụ dùng chung
-    routes/        # định nghĩa endpoint
-    middlewares/   # xác thực, xử lý lỗi, ...
-    app.js
+content/            # dap-an.docx + keywords.json: nguồn nội dung
+scripts/            # build_content.py: Word -> frontend/src/data/questions.json
 frontend/
   src/
-    components/    # component dùng lại
-    pages/         # các trang
-    services/      # gọi API backend
-    hooks/
+    components/     # Dashboard, StudyView, ClozeAnswer, Blank, Flashcard
+    hooks/          # useLocalStorage
+    utils/          # text.js (tách từ khóa, chấm câu gõ) + test
+    data/           # questions.json (sinh tự động, không sửa tay)
     App.jsx
-database/
-  schema.sql       # cấu trúc bảng
-  seed.sql         # dữ liệu mẫu
+mockups/            # 3 mẫu HTML ban đầu, chỉ để tham khảo
 ```
 
 ## Quy tắc đặt tên
@@ -69,7 +59,6 @@ database/
   - Không dùng tiếng Việt không dấu kiểu `cauHoi.js`, `layDanhSach()`.
 - React component: `PascalCase` (`QuizCard.jsx`).
 - Class: `PascalCase`; hàm/biến: `camelCase`; hằng số: `UPPER_SNAKE_CASE`.
-- Bảng/cột MySQL: `snake_case` tiếng Anh (`questions`, `chapter_id`).
 - Nội dung hiển thị cho người dùng (text trên giao diện, câu hỏi, đáp án) thì dùng tiếng Việt.
 
 ## Comment
@@ -92,5 +81,5 @@ async function getRandomQuestionsByChapter(chapterId, limit) {
 
 ## Lưu ý chung
 
-- Thông tin nhạy cảm (mật khẩu DB, secret) để trong `.env`, không commit; cung cấp `.env.example`.
-- Mọi thay đổi cấu trúc DB phải cập nhật vào `database/schema.sql`.
+- Chạy `npm test` (trong `frontend/`) sau khi sửa `utils/`.
+- Không commit `node_modules/`, `dist/`.

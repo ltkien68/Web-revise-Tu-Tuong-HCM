@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mẫu A · Vở ôn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Mẫu A: cảm giác vở ghi chép — nền giấy, chữ serif, đỏ son làm điểm nhấn */
+  :root {
+    --paper: #f6f1e7; --sheet: #fffdf8; --ink: #2a2521; --muted: #74695f;
+    --rule: #e4dccd; --accent: #9e2a2b; --accent-soft: #f3e3df; --ok: #2f6b3a; --bad: #9e2a2b;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --serif: "Noto Serif", Georgia, serif; --sans: "Be Vietnam Pro", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 var(--sans); }
+  button { font: inherit; color: inherit; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.5rem; border-bottom: 1px solid var(--rule); }
+  .brand { font: 700 1.125rem/1.2 var(--serif); margin: 0; }
+  .brand small { display: block; font: 400 .8125rem var(--sans); color: var(--muted); }
+  .modes { display: flex; gap: .25rem; }
+  .mode { border: 0; background: none; padding: .5rem .75rem; border-radius: 6px; cursor: pointer; color: var(--muted); font-weight: 500; }
+  .mode[aria-selected="true"] { color: var(--accent); background: var(--accent-soft); }
+
+  .layout { display: grid; grid-template-columns: 280px 1fr; max-width: 1120px; margin: 0 auto; }
+  .toc { padding: 1.5rem 1rem; border-right: 1px solid var(--rule); min-height: calc(100vh - 70px); }
+  .toc h2 { font: 600 .75rem var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 .5rem .75rem; }
+  .toc-item { display: block; width: 100%; text-align: left; border: 0; background: none; padding: .625rem .5rem; border-radius: 6px; cursor: pointer; line-height: 1.4; }
+  .toc-item span { display: block; font-size: .75rem; color: var(--muted); }
+  .toc-item[aria-current="true"] { background: var(--sheet); box-shadow: inset 3px 0 0 var(--accent); }
+
+  main { padding: 2rem 2.5rem 4rem; }
+  .sheet { background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; padding: 2rem 2.25rem; max-width: 720px; }
+  .eyebrow { font-size: .8125rem; color: var(--accent); font-weight: 600; margin: 0 0 .25rem; }
+  h1 { font: 700 1.5rem/1.35 var(--serif); margin: 0 0 1.25rem; text-wrap: balance; }
+
+  .levels { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+  .lv { border: 1px solid var(--rule); background: var(--paper); padding: .375rem .75rem; border-radius: 999px; cursor: pointer; font-size: .875rem; }
+  .lv[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--sheet); }
+
+  .answer { margin: 0; padding-left: 1.5rem; font: 1.0625rem/1.85 var(--serif); }
+  .pt { margin-bottom: 1rem; padding-left: .25rem; }
+  .pt::marker { color: var(--accent); font-weight: 700; }
+  .pt-head { display: block; font-weight: 700; }
+
+  /* Ô đục lỗ: giữ độ dài chữ để gợi ý, chữ trong suốt đến khi bấm */
+  .blank { color: transparent; background: var(--rule); border-radius: 3px; cursor: pointer; padding: 0 .125rem;
+           box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: color 160ms ease, background-color 160ms ease; }
+  .blank.shown { color: var(--accent); background: var(--accent-soft); }
+  .blank:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  /* Thẻ lật */
+  .flip { perspective: 1200px; cursor: pointer; max-width: 560px; outline: none; }
+  .flip-inner { display: grid; transition: transform 450ms var(--ease-out); transform-style: preserve-3d; }
+  .flip.flipped .flip-inner { transform: rotateY(180deg); }
+  .face { grid-area: 1 / 1; backface-visibility: hidden; background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px;
+          padding: 2rem; min-height: 280px; display: flex; flex-direction: column; gap: 1rem;
+          background-image: repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px); background-position: 0 64px; }
+  .face.back { transform: rotateY(180deg); }
+  .flip:focus-visible .face { outline: 2px solid var(--accent); }
+  .face-tag { font-size: .8125rem; color: var(--accent); font-weight: 600; }
+  .face-q { font: 700 1.375rem/1.4 var(--serif); margin: 0; }
+  .face-hint { margin-top: auto; font-size: .875rem; color: var(--muted); }
+  .face-list { font: 1.125rem/2 var(--serif); margin: 0; padding-left: 1.5rem; }
+
+  /* Trắc nghiệm */
+  .quiz-count { font-size: .8125rem; color: var(--muted); margin: 0; }
+  .quiz-q { font: 600 1.25rem/1.45 var(--serif); margin: .25rem 0 1.25rem; }
+  .opts { display: grid; gap: .5rem; }
+  .opt { display: flex; gap: .75rem; align-items: flex-start; text-align: left; border: 1px solid var(--rule); background: var(--sheet);
+         padding: .75rem 1rem; border-radius: 4px; cursor: pointer; transition: transform 140ms var(--ease-out), border-color 140ms ease; }
+  .opt:active:not(:disabled) { transform: scale(0.98); }
+  .opt:disabled { cursor: default; }
+  .opt-key { font: 700 .875rem/1.6 var(--serif); color: var(--muted); }
+  .opt.right { border-color: var(--ok); background: #e7f0e6; }
+  .opt.right .opt-key { color: var(--ok); }
+  .opt.wrong { border-color: var(--bad); background: var(--accent-soft); }
+  .quiz-note { min-height: 1.6em; font-weight: 600; margin: 1rem 0 0; }
+
+  .nav { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; max-width: 720px; }
+  .btn { border: 1px solid var(--ink); background: var(--ink); color: var(--sheet); padding: .5rem 1rem; border-radius: 4px; cursor: pointer;
+         transition: transform 140ms var(--ease-out); }
+  .btn.ghost { background: none; color: var(--ink); }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: .35; cursor: default; }
+  .muted { color: var(--muted); font-size: .875rem; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .toc-item:hover, .mode:hover { background: var(--sheet); }
+    .opt:hover:not(:disabled) { border-color: var(--muted); }
+  }
+
+  /* Điện thoại: mục lục thành dải cuộn ngang, chế độ học xuống đáy màn hình */
+  @media (max-width: 760px) {
+    .top { padding: .75rem 1rem; }
+    .modes { position: fixed; bottom: 0; left: 0; right: 0; justify-content: space-around; background: var(--sheet);
+             border-top: 1px solid var(--rule); padding: .5rem .5rem calc(.5rem + env(safe-area-inset-bottom)); z-index: 2; }
+    .layout { grid-template-columns: 1fr; }
+    .toc { min-height: 0; border: 0; border-bottom: 1px solid var(--rule); padding: .75rem 1rem; display: flex; gap: .5rem; overflow-x: auto; }
+    .toc h2 { display: none; }
+    .toc-item { flex: 0 0 auto; width: auto; max-width: 220px; background: var(--sheet); border: 1px solid var(--rule); }
+    main { padding: 1rem 1rem 6rem; }
+    .sheet { padding: 1.25rem; }
+    h1 { font-size: 1.25rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <p class="brand">Vở ôn Tư tưởng Hồ Chí Minh<small>Mẫu A · đọc như vở ghi, che dần để tự nhớ</small></p>
+  <nav class="modes" role="tablist" aria-label="Chế độ học">
+    <button class="mode" role="tab" data-mode="answer">Đáp án</button>
+    <button class="mode" role="tab" data-mode="card">Thẻ lật</button>
+    <button class="mode" role="tab" data-mode="quiz">Trắc nghiệm</button>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="toc" aria-label="Danh sách câu hỏi"><h2>Đề cương</h2><div id="toc"></div></aside>
+  <main id="main"></main>
+</div>
+<script src="shared.js"></script>
+<script>
+  // Trạng thái màn hình: chế độ, câu đang xem, mức đục lỗ, câu trắc nghiệm
+  const state = { mode: "answer", q: 0, level: 0, quiz: 0 };
+  const main = document.getElementById("main");
+  const toc = document.getElementById("toc");
+
+  // Vẽ lại mục lục và nội dung chính theo trạng thái
+  function render() {
+    document.querySelectorAll(".mode").forEach((b) => b.setAttribute("aria-selected", b.dataset.mode === state.mode));
+    toc.innerHTML = QUESTIONS.map((q, i) =>
+      `<button class="toc-item" data-q="${i}" aria-current="${i === state.q}"><span>${q.chapter} · Câu ${q.id}</span>${esc(q.title)}</button>`).join("");
+    const q = QUESTIONS[state.q];
+
+    if (state.mode === "answer") {
+      const levels = LEVEL_LABELS.map((l, i) => `<button class="lv" data-level="${i}" aria-pressed="${i === state.level}">${l}</button>`).join("");
+      main.innerHTML = `<article class="sheet"><p class="eyebrow">${q.chapter} · Câu ${q.id}</p><h1>${esc(q.title)}</h1>
+        <div class="levels" role="group" aria-label="Mức đục lỗ">${levels}</div>${renderAnswer(q, state.level)}</article>
+        <p class="muted">Bấm vào ô trống để xem lại chữ bị che.</p>`;
+    } else if (state.mode === "card") {
+      main.innerHTML = renderFlashcard(q) + navBar(state.q, QUESTIONS.length, "q");
+    } else {
+      main.innerHTML = `<div class="sheet">${renderQuiz(QUIZ[state.quiz], state.quiz)}</div>` + navBar(state.quiz, QUIZ.length, "quiz");
+    }
+  }
+
+  // Thanh chuyển câu trước/sau, dùng cho thẻ lật và trắc nghiệm
+  function navBar(i, total, key) {
+    return `<div class="nav"><button class="btn ghost" data-step="-1" data-key="${key}" ${i === 0 ? "disabled" : ""}>← Trước</button>
+      <span class="muted">${i + 1} / ${total}</span>
+      <button class="btn" data-step="1" data-key="${key}" ${i === total - 1 ? "disabled" : ""}>Tiếp →</button></div>`;
+  }
+
+  // Bắt sự kiện điều hướng (phần đục lỗ / lật / chọn đáp án do shared.js lo)
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-mode],[data-q],[data-level],[data-step]");
+    if (!t) return;
+    if (t.dataset.mode) state.mode = t.dataset.mode;
+    else if (t.dataset.q) state.q = +t.dataset.q;
+    else if (t.dataset.level) state.level = +t.dataset.level;
+    else if (t.dataset.step) state[t.dataset.key] += +t.dataset.step;
+    render();
+  });
+  activate();
+  render();
+</script>
+</body>
+</html>
