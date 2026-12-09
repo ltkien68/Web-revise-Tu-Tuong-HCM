@@ -13,11 +13,12 @@ Giúp người học ôn đủ 11 câu tự luận trong đề cương **chỉ t
 ## Tính năng
 
 1. **Đề cương** (`#/de-cuong`): danh sách câu hỏi, bấm sổ đáp án đầy đủ (animation kiểu Apple).
-2. **Ôn tập**: bấm chữ "Ôn tập" trên header để xổ bảng 4 công cụ, tất cả đều dựa trên khung xương:
-   - Trắc nghiệm ý chính: cho một ý nhỏ, chọn mục lớn chứa nó.
-   - Flashcard ý chính: mặt trước đề bài, mặt sau khung xương; chấm Quên / Nhớ mờ / Thuộc.
-   - Đục lỗ đáp án: ẩn các từ có trong khung xương (ý chính), chỉ hiện từ nối.
+2. **Ôn tập**: bấm chữ "Ôn tập" trên header để xổ bảng công cụ, tất cả đều dựa trên cây sơ đồ tư duy (khung xương):
    - Sơ đồ tư duy: mindmap từng câu theo khung xương.
+   - Lắp sơ đồ: chọn ý đúng cho từng ô trống, từ trên xuống.
+   - Gõ nhánh: tự nhớ và gõ các ý con của từng nhánh.
+   - Chọn đáp án: ý nào thuộc nhánh này, mồi nhử lấy từ đề khác.
+   - Tìm ý lạc: tìm ý của đề khác trộn vào nhánh.
 3. **Sáng / tối**: nút trên header; sáng dùng màu giấy ấm, chữ xám than (không trắng/đen thuần) để đỡ mỏi mắt.
 4. **Responsive**: ưu tiên điện thoại (menu hamburger, nút >= 44px); font hỗ trợ tiếng Việt.
 5. **Nội dung tách khỏi giao diện**: nội dung nằm trong 2 file Word, giao diện chỉ đọc JSON sinh tự động.
@@ -39,8 +40,6 @@ Không tự ý thêm backend, database hay framework khác nếu chưa được 
 2. Sửa `content/khung-xuong.docx` (khung xương: Heading1 "Câu N. ...", dòng "Mẹo nhớ", ý theo gạch đầu dòng nhiều cấp, chữ in đậm đầu dòng là nhãn).
 3. Chạy `npm run content` trong `frontend/`. Script báo lỗi nếu không đủ 11 câu.
 
-Đục lỗ tự chọn ô trống: từ nào xuất hiện trong khung xương của câu đó (trừ từ nối ở `utils/cloze.js`) bị ẩn, số và ngày luôn bị ẩn.
-
 ## Cấu trúc thư mục
 
 ```
@@ -48,10 +47,10 @@ content/            # de-cuong.docx + khung-xuong.docx: nguồn nội dung
 scripts/            # build_content.py: Word -> frontend/src/data/*.json
 frontend/
   src/
-    components/     # Header, QuestionPicker, OutlineTree
-    pages/          # Syllabus, Quiz, Flashcards, Cloze, MindMap
+    components/     # Header, QuestionPicker
+    pages/          # Syllabus, MindMap, BuildMap, Recall, Choice
     hooks/          # useHashRoute, useTheme
-    utils/          # text.js, cloze.js, quiz.js + utils.test.js
+    utils/          # text.js, games.js + utils.test.js
     data/           # syllabus.json, outline.json (sinh tự động, không sửa tay)
     tools.js        # danh sách công cụ ôn tập (header + route)
     App.jsx

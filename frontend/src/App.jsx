@@ -2,17 +2,18 @@ import Header from "./components/Header.jsx";
 import { useHashRoute } from "./hooks/useHashRoute.js";
 import { useTheme } from "./hooks/useTheme.js";
 import Syllabus from "./pages/Syllabus.jsx";
-import Quiz from "./pages/Quiz.jsx";
-import Flashcards from "./pages/Flashcards.jsx";
-import Cloze from "./pages/Cloze.jsx";
+import BuildMap from "./pages/BuildMap.jsx";
+import Recall from "./pages/Recall.jsx";
+import { OddOne, PickAnswer } from "./pages/Choice.jsx";
 import MindMap from "./pages/MindMap.jsx";
 
 // Bảng đường dẫn -> trang
 const ROUTES = {
   "/de-cuong": Syllabus,
-  "/on-tap/trac-nghiem": Quiz,
-  "/on-tap/flashcard": Flashcards,
-  "/on-tap/duc-lo": Cloze,
+  "/on-tap/lap-so-do": BuildMap,
+  "/on-tap/go-nhanh": Recall,
+  "/on-tap/chon-dap-an": PickAnswer,
+  "/on-tap/y-lac": OddOne,
   "/on-tap/so-do": MindMap,
 };
 

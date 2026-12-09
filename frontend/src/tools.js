@@ -2,8 +2,9 @@
 export const SYLLABUS_ROUTE = "/de-cuong";
 
 export const STUDY_TOOLS = [
-  { id: "quiz", path: "/on-tap/trac-nghiem", title: "Trắc nghiệm ý chính", desc: "Ý nhỏ này thuộc mục lớn nào của khung xương?" },
-  { id: "flashcards", path: "/on-tap/flashcard", title: "Flashcard ý chính", desc: "Lật thẻ, tự chấm Quên / Nhớ mờ / Thuộc." },
-  { id: "cloze", path: "/on-tap/duc-lo", title: "Đục lỗ đáp án", desc: "Ẩn ý chính trong đáp án đầy đủ, chỉ hiện từ nối." },
   { id: "mindmap", path: "/on-tap/so-do", title: "Sơ đồ tư duy", desc: "Mindmap kiến thức từng câu theo khung xương." },
+  { id: "build", path: "/on-tap/lap-so-do", title: "Lắp sơ đồ", desc: "Chọn ý đúng cho từng ô trống trên sơ đồ." },
+  { id: "recall", path: "/on-tap/go-nhanh", title: "Gõ nhánh", desc: "Tự nhớ rồi gõ ra các ý con của từng nhánh." },
+  { id: "pick", path: "/on-tap/chon-dap-an", title: "Chọn đáp án", desc: "Ý nào thuộc nhánh này? Trộn với ý của đề khác." },
+  { id: "odd", path: "/on-tap/y-lac", title: "Tìm ý lạc", desc: "Một ý của đề khác trà trộn vào nhánh, bắt nó ra." },
 ];

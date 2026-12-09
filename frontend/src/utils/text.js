@@ -18,15 +18,11 @@ export function normalize(word) {
   return word.normalize("NFC").toLowerCase();
 }
 
-// So đáp án người gõ: không phân biệt hoa thường và vị trí dấu thanh ("hoá" = "hóa", "thuỷ" = "thủy").
-// Cách làm: tách dấu thanh khỏi chữ rồi dồn về cuối từ; dấu mũ, móc, trăng vẫn được giữ
+// Khóa so từ: không phân biệt hoa thường và vị trí dấu thanh ("hoá" = "hóa"), vẫn giữ dấu mũ, móc, trăng
 const TONES = /[\u0300\u0301\u0303\u0309\u0323]/g;
-export function sameWord(a, b) {
-  const key = (w) => {
-    const d = normalize(w.trim()).normalize("NFD");
-    return d.replace(TONES, "") + (d.match(TONES) ?? []).join("");
-  };
-  return key(a) === key(b);
+export function wordKey(word) {
+  const d = normalize(word.trim()).normalize("NFD");
+  return d.replace(TONES, "") + (d.match(TONES) ?? []).join("");
 }
 
 // Trộn mảng bằng Fisher–Yates (rng truyền vào để test được)
