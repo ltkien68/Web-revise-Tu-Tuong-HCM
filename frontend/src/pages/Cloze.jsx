@@ -3,7 +3,7 @@ import outline from "../data/outline.json";
 import syllabus from "../data/syllabus.json";
 import QuestionPicker from "../components/QuestionPicker.jsx";
 import { buildCloze } from "../utils/cloze.js";
-import { normalize } from "../utils/text.js";
+import { sameWord } from "../utils/text.js";
 
 const MODE_KEY = "tthcm-cloze-mode";
 
@@ -23,38 +23,46 @@ function TapBlank({ text, shown, onReveal }) {
   );
 }
 
-// Ô trống kiểu gõ: đúng thì tự chốt (xanh); Enter sai lần 1 báo đỏ, sai lần 2 hiện đáp án
+// Ô trống kiểu gõ: chốt bằng phím cách, Enter hoặc rời ô; sai lần 1 báo đỏ, sai lần 2 hiện đáp án.
+// Không chốt ngay khi đang gõ: bộ gõ tiếng Việt còn đang ghép dấu, nhảy ô lúc đó sẽ làm lặp / mất chữ
 function TypeBlank({ text, shown, onReveal }) {
   const [value, setValue] = useState("");
   const [wrong, setWrong] = useState(0);
   const [result, setResult] = useState(null); // "ok" | "given"
-  const same = (v) => normalize(v.trim()) === normalize(text);
 
-  const onChange = (e) => {
-    setValue(e.target.value);
-    setWrong(0);
-    if (same(e.target.value)) {
-      setResult("ok");
-      onReveal();
+  const accept = (kind) => {
+    setResult(kind);
+    onReveal();
+  };
+  const submit = (input) => {
+    if (!input.value.trim()) return;
+    if (sameWord(input.value, text)) {
       // Chuyển sang ô kế tiếp để gõ liền mạch trên điện thoại
-      const inputs = [...e.target.closest("article").querySelectorAll(".blank-input:not([readonly])")];
-      inputs[inputs.indexOf(e.target) + 1]?.focus();
-    }
+      const inputs = [...input.closest("article").querySelectorAll(".blank-input")];
+      inputs[inputs.indexOf(input) + 1]?.focus();
+      accept("ok");
+    } else if (wrong >= 1) accept("given");
+    else setWrong(1);
+  };
+  const onChange = (e) => {
+    const typed = e.target.value;
+    setValue(typed.trimEnd());
+    // Mỗi ô là một từ, nên phím cách nghĩa là đã gõ xong
+    if (/\s$/.test(typed)) submit(e.target);
+    else setWrong(0);
   };
   const onKey = (e) => {
-    if (e.key !== "Enter" || !value.trim()) return;
+    if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
     e.preventDefault();
-    if (wrong >= 1) {
-      setResult("given");
-      onReveal();
-    } else setWrong(1);
+    submit(e.target);
   };
+  const onBlur = (e) => sameWord(e.target.value, text) && accept("ok");
 
   if (shown) return <span className="blank" data-shown="true" data-result={result ?? "given"}>{text}</span>;
   return (
     <input
-      className="blank-input" value={value} onChange={onChange} onKeyDown={onKey} data-wrong={wrong > 0}
-      style={{ width: `${Math.max(text.length, 3) + 1}ch` }} aria-label="Ô trống, gõ đáp án"
+      className="blank-input" value={value} onChange={onChange} onKeyDown={onKey} onBlur={onBlur} data-wrong={wrong > 0}
+      style={{ width: `${Math.max(text.length, 3) + 2}ch` }} aria-label="Ô trống, gõ đáp án"
       autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="next"
     />
   );

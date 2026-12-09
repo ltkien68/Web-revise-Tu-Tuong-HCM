@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import outline from "../data/outline.json" with { type: "json" };
 import syllabus from "../data/syllabus.json" with { type: "json" };
-import { splitBold, stripMarks } from "./text.js";
+import { splitBold, stripMarks, sameWord } from "./text.js";
 import { buildKeySet, clozeText, buildCloze } from "./cloze.js";
 import { buildQuiz } from "./quiz.js";
 
@@ -48,4 +48,13 @@ test("trắc nghiệm: đáp án đúng nằm trong lựa chọn, không trùng"
       assert.ok(item.answer >= 0 && item.options.length >= 2);
     }
   }
+});
+
+test("so đáp án: bỏ qua hoa thường và vị trí dấu thanh, vẫn phân biệt dấu", () => {
+  assert.ok(sameWord("hóa", "hoá"));
+  assert.ok(sameWord(" Thủy ", "thuỷ"));
+  assert.ok(sameWord("hệ".normalize("NFD"), "Hệ"));
+  assert.ok(!sameWord("hoa", "hoá"));
+  assert.ok(!sameWord("hê", "hệ"));
+  assert.ok(!sameWord("dan", "đan"));
 });
