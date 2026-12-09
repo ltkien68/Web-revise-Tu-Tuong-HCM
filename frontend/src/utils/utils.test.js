@@ -23,9 +23,11 @@ test("đục lỗ: ẩn ý chính, giữ từ nối và dấu câu", () => {
   assert.deepEqual(parts.filter((p) => p.blank).map((p) => p.blank), ["Đảng", "dân", "dân"]);
 });
 
-test("đục lỗ: từ khóa liền nhau gộp một ô, số luôn bị ẩn", () => {
+test("đục lỗ: mỗi từ khóa một ô, số luôn bị ẩn, giữ tên Hồ Chí Minh", () => {
   const parts = clozeText("năm 1930 Đảng ra đời", new Set(["đảng"]));
-  assert.deepEqual(parts.filter((p) => p.blank).map((p) => p.blank), ["1930 Đảng"]);
+  assert.deepEqual(parts.filter((p) => p.blank).map((p) => p.blank), ["1930", "Đảng"]);
+  const name = clozeText("Hồ Chí Minh", new Set(["chí", "hồ"]));
+  assert.deepEqual(name.filter((p) => p.blank).map((p) => p.blank), ["Hồ"]);
 });
 
 test("đục lỗ dữ liệu thật: mỗi câu có ô trống, tỉ lệ ẩn hợp lý", () => {

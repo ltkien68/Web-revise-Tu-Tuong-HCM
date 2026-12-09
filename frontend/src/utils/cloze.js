@@ -45,52 +45,29 @@ function isKey(core, keys) {
 }
 
 // Biến một đoạn chữ thành các mảnh: {text} hiện sẵn hoặc {blank} cần đoán.
-// Các từ khóa đứng liền nhau gộp thành một ô; từ nối chen giữa thì tách ô.
+// Mỗi từ khóa là một ô riêng (nhỏ, dễ gõ); dấu câu và từ nối giữ nguyên.
 export function clozeText(text, keys) {
   const parts = [];
-  let run = null; // ô đang gom: {tokens:[{pre,core,post,gap}]}
-  let pendingGap = ""; // khoảng trắng đứng trước token kế tiếp
   let prevCore = ""; // từ liền trước, để giữ nguyên tên "Hồ Chí Minh"
-
   const pushText = (s) => {
     if (!s) return;
     const last = parts[parts.length - 1];
     if (last && last.text !== undefined) last.text += s;
     else parts.push({ text: s });
   };
-  // Đóng ô: tiền tố của từ đầu và hậu tố của từ cuối (dấu câu) vẫn hiện
-  const flush = () => {
-    if (!run) return;
-    const first = run[0];
-    const last = run[run.length - 1];
-    pushText(first.pre);
-    const inner = run
-      .map((t, i) => (i ? t.gap : "") + (i ? t.pre : "") + t.core + (i < run.length - 1 ? t.post : ""))
-      .join("");
-    parts.push({ blank: inner });
-    pushText(last.post);
-    run = null;
-  };
-
   for (const piece of text.split(/(\s+)/)) {
     if (!piece) continue;
-    if (/^\s+$/.test(piece)) {
-      pendingGap = piece;
-      continue;
-    }
     const tok = splitToken(piece);
     const isName = normalize(tok.core) === "chí" && prevCore === "hồ";
-    prevCore = normalize(tok.core);
-    if (!isName && isKey(tok.core, keys)) {
-      (run ||= []).push({ ...tok, gap: pendingGap });
-      if (run.length === 1) pushText(pendingGap);
+    if (!/^\s+$/.test(piece)) prevCore = normalize(tok.core);
+    if (!/^\s+$/.test(piece) && !isName && isKey(tok.core, keys)) {
+      pushText(tok.pre);
+      parts.push({ blank: tok.core });
+      pushText(tok.post);
     } else {
-      flush();
-      pushText(pendingGap + piece);
+      pushText(piece);
     }
-    pendingGap = "";
   }
-  flush();
   return parts;
 }
 
