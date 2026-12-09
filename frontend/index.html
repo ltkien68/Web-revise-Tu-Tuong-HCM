@@ -3,12 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#15171c">
-  <meta name="description" content="Ôn tập Tư tưởng Hồ Chí Minh: đục lỗ từ khóa và thẻ lật, lộ trình 2 ngày.">
+  <meta name="theme-color" content="#f3eee2">
+  <meta name="description" content="Ôn tập Tư tưởng Hồ Chí Minh: đề cương, trắc nghiệm, flashcard, đục lỗ và sơ đồ tư duy.">
   <title>Ôn tập Tư tưởng Hồ Chí Minh</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    // Đặt giao diện trước khi vẽ trang để không bị nháy sáng/tối
+    (function () {
+      var t = localStorage.getItem("tthcm-theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
 </head>
 <body>
   <div id="root"></div>

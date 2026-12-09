@@ -8,48 +8,53 @@ Hướng dẫn cho Claude (và mọi người đóng góp) khi làm việc trong
 
 ## Mục tiêu sản phẩm
 
-Giúp người học ôn đủ các câu tự luận trong đề cương **chỉ trong 2 ngày**, bằng cách **gợi nhớ chủ động** thay vì đọc lại giáo trình.
+Giúp người học ôn đủ 11 câu tự luận trong đề cương **chỉ trong 2 ngày**, bằng cách **gợi nhớ chủ động** thay vì đọc lại giáo trình.
 
-## Tính năng bắt buộc
+## Tính năng
 
-1. **Đáp án mẫu + đục lỗ 3 mức**: mức 1 ẩn từ khóa, mức 2 chỉ còn khung ý, mức 3 chỉ còn đề mục lớn. Ở mức 1 người học chọn **chạm để hiện** hoặc **gõ để chấm**.
-2. **Thẻ ghi nhớ lật (flashcard)**: mặt trước đề bài, mặt sau khung ý.
-3. **Bảng tiến độ 2 ngày**: người học tự chấm Quên / Nhớ mờ / Thuộc cho từng câu.
-4. **Responsive**: dùng tốt trên cả điện thoại và máy tính; font hỗ trợ đầy đủ tiếng Việt.
-5. **Nội dung tách khỏi giao diện**: nội dung nằm trong file Word và `content/keywords.json`, giao diện chỉ đọc `questions.json`.
-6. **Không cần tài khoản, không database**: chỉ cần link là học được; tiến độ lưu `localStorage` của trình duyệt.
-
-(Đã bỏ trắc nghiệm, tài khoản và MySQL theo quyết định ngày 08/12/2026.)
+1. **Đề cương** (`#/de-cuong`): danh sách câu hỏi, bấm sổ đáp án đầy đủ (animation kiểu Apple).
+2. **Ôn tập**: bấm chữ "Ôn tập" trên header để xổ bảng 4 công cụ, tất cả đều dựa trên khung xương:
+   - Trắc nghiệm ý chính: cho một ý nhỏ, chọn mục lớn chứa nó.
+   - Flashcard ý chính: mặt trước đề bài, mặt sau khung xương; chấm Quên / Nhớ mờ / Thuộc.
+   - Đục lỗ đáp án: ẩn các từ có trong khung xương (ý chính), chỉ hiện từ nối.
+   - Sơ đồ tư duy: mindmap từng câu theo khung xương.
+3. **Sáng / tối**: nút trên header; sáng dùng màu giấy ấm, chữ xám than (không trắng/đen thuần) để đỡ mỏi mắt.
+4. **Responsive**: ưu tiên điện thoại (menu hamburger, nút >= 44px); font hỗ trợ tiếng Việt.
+5. **Nội dung tách khỏi giao diện**: nội dung nằm trong 2 file Word, giao diện chỉ đọc JSON sinh tự động.
+6. **Không tài khoản, không database**: chỉ cần link; giao diện sáng/tối lưu `localStorage`.
 
 ## Công nghệ
 
 | Tầng | Công nghệ |
 |------|-----------|
-| Frontend | React + Vite (web tĩnh) |
-| Nội dung | File Word -> `scripts/build_content.py` (Python, chỉ thư viện chuẩn) -> JSON |
+| Frontend | React + Vite (web tĩnh, router theo `#`) |
+| Nội dung | 2 file Word -> `scripts/build_content.py` (Python, chỉ thư viện chuẩn) -> JSON |
 | Triển khai | GitHub Pages qua GitHub Actions (`.github/workflows/deploy.yml`) |
 
 Không tự ý thêm backend, database hay framework khác nếu chưa được đồng ý.
 
 ## Cập nhật nội dung
 
-1. Sửa `content/dap-an.docx` (giữ các style: Heading1 "Câu N", style `question` cho đề bài, Heading2 đề mục, Heading3 ý nhỏ, List Paragraph gạch đầu dòng).
-2. Thêm/bớt từ khóa trong `content/keywords.json` (chép đúng y chữ) hoặc in đậm chữ đó trong Word.
-3. Chạy `npm run content` trong `frontend/`. Script báo lỗi nếu có từ khóa không tìm thấy.
+1. Sửa `content/de-cuong.docx` (đề cương: đề bài đánh số "1." ... "11." in đậm toàn bộ, mỗi đề bài mở một câu mới).
+2. Sửa `content/khung-xuong.docx` (khung xương: Heading1 "Câu N. ...", dòng "Mẹo nhớ", ý theo gạch đầu dòng nhiều cấp, chữ in đậm đầu dòng là nhãn).
+3. Chạy `npm run content` trong `frontend/`. Script báo lỗi nếu không đủ 11 câu.
+
+Đục lỗ tự chọn ô trống: từ nào xuất hiện trong khung xương của câu đó (trừ từ nối ở `utils/cloze.js`) bị ẩn, số và ngày luôn bị ẩn.
 
 ## Cấu trúc thư mục
 
 ```
-content/            # dap-an.docx + keywords.json: nguồn nội dung
-scripts/            # build_content.py: Word -> frontend/src/data/questions.json
+content/            # de-cuong.docx + khung-xuong.docx: nguồn nội dung
+scripts/            # build_content.py: Word -> frontend/src/data/*.json
 frontend/
   src/
-    components/     # Dashboard, StudyView, ClozeAnswer, Blank, Flashcard
-    hooks/          # useLocalStorage
-    utils/          # text.js (tách từ khóa, chấm câu gõ) + test
-    data/           # questions.json (sinh tự động, không sửa tay)
+    components/     # Header, QuestionPicker, OutlineTree
+    pages/          # Syllabus, Quiz, Flashcards, Cloze, MindMap
+    hooks/          # useHashRoute, useTheme
+    utils/          # text.js, cloze.js, quiz.js + utils.test.js
+    data/           # syllabus.json, outline.json (sinh tự động, không sửa tay)
+    tools.js        # danh sách công cụ ôn tập (header + route)
     App.jsx
-mockups/            # 3 mẫu HTML ban đầu, chỉ để tham khảo
 ```
 
 ## Quy tắc đặt tên

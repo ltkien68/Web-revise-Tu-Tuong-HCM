@@ -1,0 +1,1088 @@
+[
+ {
+  "id": 1,
+  "title": "Khái niệm & ý nghĩa học môn TTHCM",
+  "tip": "KN = 3 vế (hệ thống – vận dụng/kế thừa/tiếp thu – tài sản). Ý nghĩa = TƯ DUY – ĐẠO ĐỨC – PHONG CÁCH",
+  "nodes": [
+   {
+    "label": "Khái niệm:",
+    "text": "hệ thống quan điểm toàn diện, sâu sắc về những vấn đề cơ bản của CMVN",
+    "children": [
+     {
+      "label": "Kết quả của:",
+      "text": "vận dụng, phát triển sáng tạo CN Mác-Lênin vào VN; kế thừa giá trị truyền thống dân tộc; tiếp thu tinh hoa văn hóa nhân loại",
+      "children": []
+     },
+     {
+      "label": "Là:",
+      "text": "tài sản tinh thần vô giá của Đảng và dân tộc, mãi mãi soi đường cách mạng",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "Ý nghĩa học môn (3):",
+    "text": "",
+    "children": [
+     {
+      "label": "Tư duy:",
+      "text": "nâng cao năng lực tư duy, lý luận",
+      "children": []
+     },
+     {
+      "label": "Đạo đức:",
+      "text": "định hướng thực hành đạo đức cách mạng, củng cố niềm tin, bồi dưỡng tình cảm yêu nước",
+      "children": []
+     },
+     {
+      "label": "Phong cách:",
+      "text": "rèn luyện phương pháp và phong cách công tác",
+      "children": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "title": "Cơ sở thực tiễn",
+  "tip": "2 vế: TRONG NƯỚC (xâm lược → thất bại → chuyển biến → 2 mâu thuẫn) + THẾ GIỚI (đế quốc → CM Nga → QT Cộng sản)",
+  "nodes": [
+   {
+    "label": "A. Thực tiễn VN cuối XIX – đầu XX",
+    "text": "",
+    "children": [
+     {
+      "label": "1858:",
+      "text": "Pháp xâm lược; triều Nguyễn lần lượt ký hiệp ước đầu hàng, thành tay sai",
+      "children": []
+     },
+     {
+      "label": "Phong trào yêu nước",
+      "text": "liên tục nổ ra (Cần Vương: Trương Định, Nguyễn Trung Trực, Phan Đình Phùng, Hoàng Hoa Thám…) → đều thất bại",
+      "children": [
+       {
+        "label": "Nguyên nhân:",
+        "text": "giai cấp tư sản non yếu; thiếu đường lối, phương pháp cách mạng đúng đắn",
+        "children": []
+       }
+      ]
+     },
+     {
+      "label": "Pháp khai thác thuộc địa → xã hội chuyển biến:",
+      "text": "Kinh tế lạc hậu, phụ thuộc; Chính trị bóp nghẹt tự do; Văn hóa - xã hội nô dịch, ngu dân",
+      "children": []
+     },
+     {
+      "label": "Giai cấp:",
+      "text": "cũ (địa chủ, nông dân) + mới (tư sản, công nhân, tiểu tư sản…)",
+      "children": []
+     },
+     {
+      "label": "2 mâu thuẫn cơ bản:",
+      "text": "dân tộc VN – thực dân Pháp; nông dân – địa chủ",
+      "children": []
+     },
+     {
+      "label": "⇒",
+      "text": "phải tìm con đường cứu nước mới",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "B. Thực tiễn thế giới cuối XIX – đầu XX",
+    "text": "",
+    "children": [
+     {
+      "label": "CNTB → đế quốc chủ nghĩa:",
+      "text": "3 mâu thuẫn (tư sản–vô sản; đế quốc–đế quốc; thuộc địa–đế quốc)",
+      "children": []
+     },
+     {
+      "label": "CM Tháng Mười Nga 1917:",
+      "text": "lập xã hội XHCN, thức tỉnh châu Á, mở con đường giải phóng cho dân tộc bị áp bức",
+      "children": []
+     },
+     {
+      "label": "2/3/1919 Quốc tế Cộng sản:",
+      "text": "bộ tham mưu phong trào CM thế giới, truyền bá CN Mác-Lênin, thúc đẩy các đảng cộng sản ra đời",
+      "children": []
+     },
+     {
+      "label": "⇒",
+      "text": "ảnh hưởng sâu sắc tới HCM trên hành trình tìm đường cứu nước",
+      "children": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "title": "Cơ sở lý luận & nhân tố chủ quan",
+  "tip": "4 nguồn: TRUYỀN THỐNG – TINH HOA NHÂN LOẠI – MÁC-LÊNIN – CHỦ QUAN (Mác-Lênin là quan trọng nhất)",
+  "nodes": [
+   {
+    "label": "1. Giá trị truyền thống dân tộc",
+    "text": "",
+    "children": [
+     {
+      "label": "Chủ nghĩa yêu nước:",
+      "text": "xuyên suốt, là nền tảng, động lực để HCM ra đi tìm đường cứu nước",
+      "children": []
+     },
+     {
+      "label": "Đoàn kết,",
+      "text": "nhân ái, khoan dung, hòa hiếu với láng giềng",
+      "children": []
+     },
+     {
+      "label": "Cần cù, dũng cảm, sáng tạo, lạc quan,",
+      "text": "vì nghĩa, thương người",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "2. Tinh hoa văn hóa nhân loại",
+    "text": "",
+    "children": [
+     {
+      "label": "Phương Đông:",
+      "text": "Nho giáo (nhân trị, đức trị, tu dưỡng đạo đức, thế giới đại đồng); Phật giáo (từ bi, vị tha, bình đẳng, làm thiện); Lão giáo (hòa đồng, bảo vệ thiên nhiên); Tam dân Tôn Trung Sơn (độc lập – tự do – hạnh phúc)",
+      "children": []
+     },
+     {
+      "label": "Phương Tây:",
+      "text": "Tuyên ngôn Độc lập Mỹ 1776, Tuyên ngôn Nhân quyền & Dân quyền Pháp 1791; trực tiếp sống – nghiên cứu ở Mỹ, Anh, Pháp, Nga, TQ; bác ái của Thiên Chúa giáo",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "3. Chủ nghĩa Mác-Lênin",
+    "text": "",
+    "children": [
+     {
+      "label": "Cơ sở lý luận quyết định",
+      "text": "bước phát triển mới về chất; tiền đề lý luận quan trọng nhất",
+      "children": []
+     },
+     {
+      "label": "Là thế giới quan, phương pháp luận;",
+      "text": "HCM vận dụng sáng tạo, bổ sung, phát triển trong thời đại mới",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "4. Nhân tố chủ quan",
+    "text": "",
+    "children": [
+     {
+      "label": "Phẩm chất:",
+      "text": "lý tưởng cao cả, ý chí nghị lực (hai bàn tay trắng ra đi); tư duy độc lập, tự chủ, sáng tạo, phê phán; tầm nhìn chiến lược, dự báo chính xác; tận trung với nước, tận hiếu với dân",
+      "children": []
+     },
+     {
+      "label": "Tài năng:",
+      "text": "vốn sống, thực tiễn phong phú; thấu hiểu GPDT – xây dựng CNXH – xây dựng Đảng; nhà tổ chức vĩ đại",
+      "children": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "title": "Các thời kỳ hình thành & phát triển",
+  "tip": "5 mốc: 1911 – 1920 – 1930 – 1941 – 1969. Nhớ: ĐI – TÌM – ĐẢNG – THỬ THÁCH – THẮNG LỢI",
+  "nodes": [
+   {
+    "label": "1. Trước 1911 –",
+    "text": "hình thành tư tưởng yêu nước, chí hướng tìm đường mới",
+    "children": [
+     {
+      "label": "Gia đình, quê hương Nghệ An:",
+      "text": "cha Nguyễn Sinh Sắc (phó bảng), mẹ Hoàng Thị Loan",
+      "children": []
+     },
+     {
+      "label": "Khâm phục nhưng không theo",
+      "text": "Phan Bội Châu, Phan Châu Trinh, Hoàng Hoa Thám → muốn tìm hiểu sức mạnh kẻ thù",
+      "children": []
+     },
+     {
+      "label": "5/6/1911:",
+      "text": "ra nước ngoài tìm đường cứu nước",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "2. 1911–1920 –",
+    "text": "hình thành tư tưởng cứu nước theo con đường vô sản",
+    "children": [
+     {
+      "label": "Đi nhiều nước → nhận thức mới:",
+      "text": "nhân dân lao động là bạn; đế quốc, thực dân ở đâu cũng là kẻ thù",
+      "children": []
+     },
+     {
+      "label": "1917 về Pháp; 1919",
+      "text": "gia nhập Đảng Xã hội Pháp",
+      "children": []
+     },
+     {
+      "label": "1920:",
+      "text": "đọc Sơ thảo luận cương của Lênin → xác định con đường vô sản",
+      "children": []
+     },
+     {
+      "label": "Ý nghĩa:",
+      "text": "bước ngoặt – yêu nước kết hợp lập trường cách mạng vô sản",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "3. 1920–1930 –",
+    "text": "hình thành nội dung cơ bản về CMVN",
+    "children": [
+     {
+      "label": "1921",
+      "text": "Hội Liên hiệp thuộc địa;",
+      "children": []
+     },
+     {
+      "label": "1922",
+      "text": "trưởng ban nghiên cứu thuộc địa ĐCS Pháp; 1923 dự hội nghị quốc tế ở Mátxcơva",
+      "children": []
+     },
+     {
+      "label": "1925",
+      "text": "Bản án chế độ thực dân Pháp;",
+      "children": []
+     },
+     {
+      "label": "1927",
+      "text": "Đường Kách mệnh (chỉ rõ con đường, phương hướng)",
+      "children": []
+     },
+     {
+      "label": "1929",
+      "text": "CN Mác-Lênin thâm nhập VN, các tổ chức cộng sản ra đời",
+      "children": []
+     },
+     {
+      "label": "Đầu 1930:",
+      "text": "sáng lập ĐCSVN, soạn văn kiện → chấm dứt khủng hoảng đường lối kéo dài từ cuối XIX",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "4. 1930–1941 –",
+    "text": "vượt qua thử thách, giữ vững đường lối đúng đắn",
+    "children": [
+     {
+      "label": "10/1930:",
+      "text": "Hội nghị TW phê phán, thủ tiêu Chánh cương; đổi tên thành ĐCS Đông Dương",
+      "children": []
+     },
+     {
+      "label": "1934:",
+      "text": "thoát tù Hồng Kông, sang Liên Xô học trường Lênin",
+      "children": []
+     },
+     {
+      "label": "7/1935 (QTCS) & 7/1936 (Đảng):",
+      "text": "tự phê bình khuynh hướng “tả” → Người được chứng minh đúng",
+      "children": []
+     },
+     {
+      "label": "6/1938:",
+      "text": "xin về nước; 28/1/1941 về nước",
+      "children": []
+     },
+     {
+      "label": "5/1941:",
+      "text": "Hội nghị TW 8 đặt nhiệm vụ giải phóng dân tộc lên hàng đầu → dẫn tới CMT8",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "5. 1941–1969 –",
+    "text": "tư tưởng tiếp tục phát triển, soi đường",
+    "children": [
+     {
+      "label": "19/5/1941",
+      "text": "Mặt trận Việt Minh; 22/12/1944 Đội VN tuyên truyền giải phóng quân",
+      "children": []
+     },
+     {
+      "label": "18/8/1945",
+      "text": "Lời kêu gọi Tổng khởi nghĩa → CMT8 thành công (lật phong kiến, thực dân, giành độc lập từ Nhật)",
+      "children": []
+     },
+     {
+      "label": "2/9/1945",
+      "text": "Tuyên ngôn độc lập, khai sinh nước VNDCCH",
+      "children": []
+     },
+     {
+      "label": "9/1945–2/1946:",
+      "text": "“Dĩ bất biến, ứng vạn biến” – hòa Tưởng đối phó Pháp, rồi hòa Pháp đuổi Tưởng",
+      "children": []
+     },
+     {
+      "label": "1946–1954:",
+      "text": "19/12/1946 kêu gọi toàn quốc kháng chiến; đường lối lâu dài, toàn dân, toàn diện, tự lực cánh sinh",
+      "children": []
+     },
+     {
+      "label": "1954–1969:",
+      "text": "2 nhiệm vụ chiến lược cùng lúc (XHCN ở miền Bắc + DTDCND ở miền Nam)",
+      "children": []
+     },
+     {
+      "label": "17/7/1966:",
+      "text": "“Không có gì quý hơn độc lập, tự do”; Di chúc; 2/9/1969 Người qua đời",
+      "children": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "title": "Quan điểm về cách mạng giải phóng dân tộc",
+  "tip": "5 luận điểm: VÔ SẢN – ĐẢNG – TOÀN DÂN – CHỦ ĐỘNG – BẠO LỰC. Sáng tạo nhất = luận điểm d (chủ động, thắng trước chính quốc)",
+  "nodes": [
+   {
+    "label": "a. Đi theo con đường cách mạng vô sản",
+    "text": "",
+    "children": [
+     {
+      "label": "Giải phóng dân tộc gắn giải phóng giai cấp;",
+      "text": "dân tộc là trước hết, trên hết",
+      "children": []
+     },
+     {
+      "label": "Mác–Ăngghen (châu Âu):",
+      "text": "giai cấp → dân tộc → xã hội → con người",
+      "children": []
+     },
+     {
+      "label": "HCM (thuộc địa):",
+      "text": "dân tộc → xã hội → giai cấp → con người",
+      "children": []
+     },
+     {
+      "label": "Độc lập dân tộc gắn liền CNXH",
+      "text": "(Chánh cương vắn tắt 1930: tư sản dân quyền CM + thổ địa CM → xã hội cộng sản)",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "b. Do Đảng Cộng sản lãnh đạo",
+    "text": "",
+    "children": [
+     {
+      "label": "Mác-Lênin:",
+      "text": "Đảng là nhân tố chủ quan để giai cấp công nhân hoàn thành sứ mệnh",
+      "children": []
+     },
+     {
+      "label": "HCM:",
+      "text": "Đảng vừa là đội tiên phong của giai cấp công nhân, vừa của nhân dân lao động, của cả dân tộc",
+      "children": []
+     },
+     {
+      "label": "⇒",
+      "text": "bổ sung, phát triển lý luận mácxít về Đảng",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "c. Dựa vào đại đoàn kết toàn dân, liên minh công – nông làm nền tảng",
+    "text": "",
+    "children": [
+     {
+      "label": "Cách mạng là sự nghiệp của quần chúng;",
+      "text": "“có dân là có tất cả”",
+      "children": []
+     },
+     {
+      "label": "Dân tộc cách mệnh chưa phân giai cấp:",
+      "text": "sĩ, nông, công, thương cùng chống cường quyền",
+      "children": []
+     },
+     {
+      "label": "Công – nông là gốc cách mệnh:",
+      "text": "đông nhất, bị bóc lột nặng nhất → cách mạng triệt để",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "d. Chủ động, sáng tạo, có thể thắng lợi trước CM vô sản ở chính quốc",
+    "text": "",
+    "children": [
+     {
+      "label": "Quan hệ",
+      "text": "bình đẳng, tác động qua lại, không lệ thuộc",
+      "children": []
+     },
+     {
+      "label": "Cách mạng thuộc địa",
+      "text": "có thể giành thắng lợi trước",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "e. Bằng bạo lực cách mạng",
+    "text": "",
+    "children": [
+     {
+      "label": "Dùng bạo lực CM chống bạo lực phản CM,",
+      "text": "giành và bảo vệ chính quyền",
+      "children": []
+     },
+     {
+      "label": "Lực lượng:",
+      "text": "chính trị + vũ trang; đấu tranh chính trị là cơ sở, vũ trang có ý nghĩa quyết định tiêu diệt kẻ thù",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "Luận điểm sáng tạo nhất: d. Vì sao? (3 ý)",
+    "text": "",
+    "children": [
+     {
+      "label": "Thuộc địa",
+      "text": "là nguồn sống của đế quốc → CM thuộc địa có vai trò rất lớn",
+      "children": []
+     },
+     {
+      "label": "Tinh thần đấu tranh",
+      "text": "của dân tộc thuộc địa bùng lên thành “lực lượng khổng lồ” khi được giác ngộ, hướng dẫn",
+      "children": []
+     },
+     {
+      "label": "Thực tiễn chứng minh:",
+      "text": "CMT8 1945 và phong trào GPDT thế giới thập niên 60 thắng lợi khi CM vô sản ở chính quốc chưa nổ ra",
+      "children": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "title": "Đặc trưng của XHCN & liên hệ ĐH XI (2011)",
+  "tip": "4 đặc trưng: CHÍNH TRỊ – KINH TẾ – VĂN HÓA/ĐẠO ĐỨC/QHXH – CHỦ THỂ",
+  "nodes": [
+   {
+    "label": "1. Chính trị:",
+    "text": "XH do nhân dân lao động làm chủ",
+    "children": [
+     {
+      "label": "Nhân dân làm chủ",
+      "text": "dưới sự lãnh đạo của Đảng, trên nền tảng liên minh công – nông; địa vị cao nhất là nhân dân",
+      "children": []
+     },
+     {
+      "label": "Nhà nước",
+      "text": "của dân, do dân, vì dân",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "2. Kinh tế:",
+    "text": "phát triển cao, dựa trên lực lượng sản xuất hiện đại và chế độ công hữu về tư liệu sản xuất chủ yếu",
+    "children": [
+     {
+      "label": "LLSX hiện đại:",
+      "text": "máy móc, sức điện, sức nguyên tử",
+      "children": []
+     },
+     {
+      "label": "Quan hệ sản xuất:",
+      "text": "nhà máy, xe lửa, ngân hàng… là của chung, thuộc về nhân dân",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "3. Văn hóa, đạo đức, quan hệ xã hội:",
+    "text": "trình độ cao, công bằng, hợp lý",
+    "children": [
+     {
+      "label": "Không còn",
+      "text": "người bóc lột người; con người được tôn trọng, bình đẳng; các dân tộc đoàn kết",
+      "children": []
+     },
+     {
+      "label": "Chỉ CNXH mới",
+      "text": "bảo đảm lợi ích cá nhân đúng đắn, phát huy sở trường riêng",
+      "children": []
+     },
+     {
+      "label": "Tiền đề tới",
+      "text": "xã hội hòa bình, tự do, hạnh phúc, bác ái",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "4. Chủ thể xây dựng:",
+    "text": "công trình tập thể của nhân dân dưới sự lãnh đạo của Đảng",
+    "children": [
+     {
+      "label": "Nhân dân",
+      "text": "là chủ thể, quyết định tốc độ và sự vững mạnh",
+      "children": []
+     },
+     {
+      "label": "Đảng",
+      "text": "vận dụng sáng tạo Mác-Lênin vào điều kiện nước mình",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "Liên hệ ĐH XI – CNXH ở VN có 8 đặc trưng:",
+    "text": "",
+    "children": [
+     {
+      "label": "1",
+      "text": "Dân giàu, nước mạnh, dân chủ, công bằng, văn minh",
+      "children": []
+     },
+     {
+      "label": "2",
+      "text": "Do nhân dân làm chủ",
+      "children": []
+     },
+     {
+      "label": "3",
+      "text": "Kinh tế phát triển cao, LLSX hiện đại, QHSX tiến bộ phù hợp",
+      "children": []
+     },
+     {
+      "label": "4",
+      "text": "Văn hóa tiên tiến, đậm đà bản sắc dân tộc",
+      "children": []
+     },
+     {
+      "label": "5",
+      "text": "Con người ấm no, tự do, hạnh phúc, phát triển toàn diện",
+      "children": []
+     },
+     {
+      "label": "6",
+      "text": "Các dân tộc bình đẳng, đoàn kết, tôn trọng",
+      "children": []
+     },
+     {
+      "label": "7",
+      "text": "Nhà nước pháp quyền XHCN của dân, do dân, vì dân, do Đảng lãnh đạo",
+      "children": []
+     },
+     {
+      "label": "8",
+      "text": "Quan hệ hữu nghị, hợp tác với các nước",
+      "children": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "title": "Nguyên tắc hoạt động của Đảng",
+  "tip": "8 nguyên tắc: MÁC-LÊNIN – TẬP TRUNG DÂN CHỦ – PHÊ BÌNH – KỶ LUẬT – CHỈNH ĐỐN – ĐOÀN KẾT – DÂN – QUỐC TẾ",
+  "nodes": [
+   {
+    "label": "1. Lấy CN Mác-Lênin làm nền tảng tư tưởng, kim chỉ nam:",
+    "text": "Đảng phải có chủ nghĩa làm cốt (như tàu có bàn chỉ nam); trung thành nhưng sáng tạo, không giáo điều",
+    "children": []
+   },
+   {
+    "label": "2. Tập trung dân chủ:",
+    "text": "tập trung trên nền dân chủ, dân chủ dưới sự chỉ đạo của tập trung",
+    "children": [
+     {
+      "label": "Tập thể lãnh đạo, cá nhân phụ trách:",
+      "text": "tránh độc đoán, và tránh dựa dẫm tập thể",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "3. Tự phê bình và phê bình:",
+    "text": "thường xuyên như rửa mặt hằng ngày; thẳng thắn, chân thành, có tình đồng chí; tránh lợi dụng để nói xấu",
+    "children": []
+   },
+   {
+    "label": "4. Kỷ luật nghiêm minh, tự giác:",
+    "text": "“không có kỷ luật sắt thì không có Đảng”; kỷ luật xuất phát từ lòng tự giác",
+    "children": []
+   },
+   {
+    "label": "5. Thường xuyên tự chỉnh đốn:",
+    "text": "nhu cầu tồn tại của Đảng; làm Đảng trong sạch, vững vàng về chính trị, tư tưởng, tổ chức; nâng cao phẩm chất cán bộ, đảng viên",
+    "children": []
+   },
+   {
+    "label": "6. Đoàn kết, thống nhất trong Đảng:",
+    "text": "giữ gìn “như giữ con ngươi của mắt mình”; cơ sở là đường lối, quan điểm, điều lệ Đảng",
+    "children": []
+   },
+   {
+    "label": "7. Liên hệ mật thiết với nhân dân:",
+    "text": "Đảng là một bộ phận của dân tộc; quan hệ “3 trong 1”: Đảng – giai cấp công nhân – nhân dân",
+    "children": []
+   },
+   {
+    "label": "8. Đoàn kết quốc tế:",
+    "text": "giữ vững, tăng cường quan hệ quốc tế trong sáng, trên nền tảng Mác-Lênin và chủ nghĩa quốc tế vô sản",
+    "children": []
+   },
+   {
+    "label": "Ý nghĩa (3):",
+    "text": "",
+    "children": [
+     {
+      "label": "Nâng cao",
+      "text": "năng lực lãnh đạo, sức chiến đấu của tổ chức cơ sở Đảng, chất lượng cán bộ đảng viên",
+      "children": []
+     },
+     {
+      "label": "Nâng cao",
+      "text": "nhận thức, tự giác chấp hành đường lối, chính sách, pháp luật",
+      "children": []
+     },
+     {
+      "label": "Nâng cao",
+      "text": "trách nhiệm, tích cực học tập, tu dưỡng, rèn luyện của đảng viên",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "Liên hệ xây dựng Đảng hiện nay:",
+    "text": "",
+    "children": [
+     {
+      "label": "Hoàn thiện",
+      "text": "quy chế, quy định: phân công cấp ủy viên phụ trách cơ sở, tiếp dân, nhân dân tham gia xây dựng Đảng",
+      "children": []
+     },
+     {
+      "label": "Bổ sung",
+      "text": "các điều cấm đối với đảng viên liên quan thực hiện Hiến pháp, pháp luật",
+      "children": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "title": "Nhà nước của dân, do dân, vì dân",
+  "tip": "3 vế: CỦA = quyền lực thuộc dân; DO = dân lập ra, dân làm chủ; VÌ = phục vụ lợi ích của dân",
+  "nodes": [
+   {
+    "label": "Của nhân dân:",
+    "text": "mọi quyền lực thuộc về nhân dân",
+    "children": [
+     {
+      "label": "“Dân là chủ”;",
+      "text": "thực thi quyền lực qua dân chủ trực tiếp và gián tiếp",
+      "children": []
+     },
+     {
+      "label": "Quyền lực nhà nước là “thừa ủy quyền”;",
+      "text": "cán bộ là công bộc của dân",
+      "children": []
+     },
+     {
+      "label": "Dân có quyền",
+      "text": "kiểm soát, phê bình, bãi miễn đại biểu",
+      "children": []
+     },
+     {
+      "label": "Pháp luật",
+      "text": "là công cụ quyền lực của dân",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "Do nhân dân:",
+    "text": "",
+    "children": [
+     {
+      "label": "Nhà nước",
+      "text": "do dân lập nên sau cách mạng dưới sự lãnh đạo của Đảng",
+      "children": []
+     },
+     {
+      "label": "Dân làm chủ:",
+      "text": "nhà nước tạo điều kiện để dân thực thi quyền, làm tròn nghĩa vụ; cán bộ phải tôn trọng quyền làm chủ",
+      "children": []
+     },
+     {
+      "label": "Giáo dục dân;",
+      "text": "dân tự giác nâng cao năng lực làm chủ",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "Vì nhân dân:",
+    "text": "",
+    "children": [
+     {
+      "label": "Phục vụ lợi ích,",
+      "text": "nguyện vọng chính đáng; không đặc quyền, đặc lợi; cần kiệm liêm chính",
+      "children": []
+     },
+     {
+      "label": "Đáp ứng nhu cầu thiết yếu:",
+      "text": "ăn, mặc, ở, học; việc gì lợi cho dân phải làm, hại cho dân phải tránh",
+      "children": []
+     },
+     {
+      "label": "Thước đo:",
+      "text": "được lòng dân; phải yêu dân, đặt lợi ích dân lên trên hết, chí công vô tư",
+      "children": []
+     },
+     {
+      "label": "Cán bộ",
+      "text": "vừa là đày tớ, vừa là người lãnh đạo nhân dân",
+      "children": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "title": "Đại đoàn kết toàn dân tộc",
+  "tip": "5 khối: VAI TRÒ – ĐIỀU KIỆN – HÌNH THỨC (MẶT TRẬN) – NGUYÊN TẮC – Ý NGHĨA/LIÊN HỆ",
+  "nodes": [
+   {
+    "label": "1. Vai trò",
+    "text": "",
+    "children": [
+     {
+      "label": "Vấn đề chiến lược,",
+      "text": "quyết định thành công của cách mạng (không phải sách lược); “Đoàn kết, đoàn kết, đại đoàn kết – Thành công, thành công, đại thành công”",
+      "children": []
+     },
+     {
+      "label": "Mục tiêu, nhiệm vụ hàng đầu",
+      "text": "của cách mạng và của Đảng (3/3/1951: “Đoàn kết toàn dân, phụng sự Tổ quốc”)",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "2. Điều kiện (4)",
+    "text": "",
+    "children": [
+     {
+      "label": "Lợi ích chung",
+      "text": "làm điểm quy tụ, tôn trọng lợi ích chính đáng",
+      "children": []
+     },
+     {
+      "label": "Kế thừa",
+      "text": "truyền thống yêu nước, nhân nghĩa, đoàn kết",
+      "children": []
+     },
+     {
+      "label": "Khoan dung,",
+      "text": "độ lượng với con người",
+      "children": []
+     },
+     {
+      "label": "Niềm tin",
+      "text": "vào nhân dân",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "3. Hình thức: Mặt trận dân tộc thống nhất",
+    "text": "",
+    "children": [
+     {
+      "label": "KN:",
+      "text": "tổ chức chính trị - xã hội rộng rãi, tập hợp mọi giai cấp, tầng lớp, dân tộc, tôn giáo, đảng phái, yêu nước trong và ngoài nước",
+      "children": []
+     },
+     {
+      "label": "Tên gọi qua các thời kỳ:",
+      "text": "Phản đế đồng minh (1930) → Nhân dân phản đế (1936) → Dân chủ ĐD (1938) → DTTN phản đế (1939) → Việt Minh (1941) → Liên Việt (1951) → MTTQ VN (1955, 1976); MT DTGP miền Nam (1960)",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "4. Nguyên tắc (3)",
+    "text": "",
+    "children": [
+     {
+      "label": "Nền tảng",
+      "text": "liên minh công – nông – trí thức, dưới sự lãnh đạo của Đảng (Đảng vừa là thành viên, vừa là lực lượng lãnh đạo)",
+      "children": []
+     },
+     {
+      "label": "Hiệp thương dân chủ:",
+      "text": "bàn bạc công khai, nhất trí, không áp đặt, không dân chủ hình thức",
+      "children": []
+     },
+     {
+      "label": "Đoàn kết lâu dài, chặt chẽ, chân thành,",
+      "text": "thân ái giúp đỡ nhau cùng tiến bộ; “cầu đồng tồn dị”",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "5. Ý nghĩa (3)",
+    "text": "",
+    "children": [
+     {
+      "label": "Là nhân tố",
+      "text": "thúc đẩy đổi mới, phát triển kinh tế - xã hội, giữ ổn định chính trị, an ninh quốc phòng",
+      "children": []
+     },
+     {
+      "label": "Khơi dậy sức mạnh nội lực:",
+      "text": "lợi ích quốc gia làm mẫu số chung",
+      "children": []
+     },
+     {
+      "label": "Đánh bại",
+      "text": "ý chí xâm lược của kẻ thù",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "6. Vận dụng, liên hệ hiện nay",
+    "text": "",
+    "children": [
+     {
+      "label": "Xây dựng",
+      "text": "khối đại đoàn kết trên nền liên minh công – nông – trí thức do Đảng lãnh đạo; kết hợp với đoàn kết quốc tế",
+      "children": []
+     },
+     {
+      "label": "Củng cố, mở rộng",
+      "text": "Mặt trận Tổ quốc VN và các đoàn thể nhân dân; thống nhất tư tưởng, hành động",
+      "children": []
+     },
+     {
+      "label": "Thể chế hóa",
+      "text": "“Dân biết, dân làm, dân kiểm tra” để dân phát huy quyền làm chủ",
+      "children": []
+     },
+     {
+      "label": "Mục tiêu:",
+      "text": "“Dân giàu, nước mạnh, dân chủ, công bằng, văn minh”",
+      "children": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "title": "Văn hóa theo HCM & liên hệ",
+  "tip": "4 khối: ĐỊNH NGHĨA (8/1943) – QUAN HỆ (CT, KT, XH, bản sắc) – VAI TRÒ (mục tiêu/động lực, mặt trận, phục vụ dân) – LIÊN HỆ",
+  "nodes": [
+   {
+    "label": "1. Định nghĩa (8/1943, trong tù Tưởng Giới Thạch):",
+    "text": "văn hóa là toàn bộ sáng tạo và phát minh của loài người (ngôn ngữ, chữ viết, đạo đức, pháp luật, khoa học, tôn giáo, văn nghệ, công cụ sinh hoạt ăn, mặc, ở) nhằm thích ứng nhu cầu đời sống và đòi hỏi của sự sinh tồn",
+    "children": []
+   },
+   {
+    "label": "2. Mối quan hệ của văn hóa",
+    "text": "",
+    "children": [
+     {
+      "label": "Với chính trị, kinh tế, xã hội:",
+      "text": "4 vấn đề quan trọng ngang nhau, tác động qua lại",
+      "children": []
+     },
+     {
+      "label": "Với kinh tế:",
+      "text": "văn hóa là kiến trúc thượng tầng, nhưng tác động tích cực trở lại kinh tế (“văn hóa phải đứng trong kinh tế”)",
+      "children": []
+     },
+     {
+      "label": "Với xã hội:",
+      "text": "xã hội thế nào, văn hóa thế ấy (giải phóng chính trị, xã hội thì văn hóa mới phát triển)",
+      "children": []
+     },
+     {
+      "label": "Bản sắc dân tộc & tiếp thu nhân loại:",
+      "text": "nội dung (yêu nước, độc lập, tự cường) + hình thức (ngôn ngữ, phong tục, lễ hội…)",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "3. Vai trò của văn hóa",
+    "text": "",
+    "children": [
+     {
+      "label": "Là mục tiêu và động lực:",
+      "text": "mục tiêu = độc lập, CNXH, quyền sống, tự do, hạnh phúc, chân – thiện – mỹ; động lực = thúc đẩy phát triển (vật chất + tinh thần)",
+      "children": []
+     },
+     {
+      "label": "Là một mặt trận:",
+      "text": "đấu tranh trên lĩnh vực tư tưởng, đạo đức, lối sống; văn nghệ sĩ là chiến sĩ, ngòi bút là vũ khí “phò chính trừ tà”",
+      "children": []
+     },
+     {
+      "label": "Phục vụ quần chúng:",
+      "text": "từ trong quần chúng ra, về sâu trong quần chúng; dân vừa sáng tạo vừa hưởng thụ",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "4. Liên hệ xây dựng văn hóa tiên tiến, đậm đà bản sắc (ĐH XI)",
+    "text": "",
+    "children": [
+     {
+      "label": "Thực trạng:",
+      "text": "văn hóa chưa tương xứng tăng trưởng kinh tế; quản lý còn lỏng; môi trường văn hóa bị xâm hại, tệ nạn, sản phẩm độc hại",
+      "children": []
+     },
+     {
+      "label": "4 chủ trương:",
+      "text": "(1) môi trường văn hóa lành mạnh; (2) phát triển văn học nghệ thuật, bảo tồn di sản; (3) phát triển thông tin đại chúng, chống thương mại hóa; (4) mở rộng hợp tác quốc tế về văn hóa",
+      "children": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "title": "Đạo đức cách mạng & liên hệ sinh viên",
+  "tip": "4 chuẩn mực + 3 nguyên tắc. Nguyên tắc quan trọng nhất với sinh viên: NÓI ĐI ĐÔI VỚI LÀM",
+  "nodes": [
+   {
+    "label": "A. 4 chuẩn mực đạo đức",
+    "text": "",
+    "children": [
+     {
+      "label": "Trung với nước, hiếu với dân:",
+      "text": "đặt lợi ích Tổ quốc, cách mạng lên trên hết; hy sinh vì độc lập, tự do; thực hiện tốt chính sách của Đảng, Nhà nước",
+      "children": []
+     },
+     {
+      "label": "Cần, kiệm, liêm, chính, chí công vô tư:",
+      "text": "",
+      "children": [
+       {
+        "label": "Cần:",
+        "text": "siêng năng, lao động có kế hoạch, sáng tạo, năng suất",
+        "children": []
+       },
+       {
+        "label": "Kiệm:",
+        "text": "tiết kiệm sức lao động, thời giờ, tiền của; cần đi đôi kiệm",
+        "children": []
+       },
+       {
+        "label": "Liêm:",
+        "text": "trong sạch, không tham địa vị, tiền tài, sung sướng",
+        "children": []
+       },
+       {
+        "label": "Chính:",
+        "text": "thẳng thắn, đứng đắn (với mình, với người, với việc)",
+        "children": []
+       },
+       {
+        "label": "Chí công vô tư:",
+        "text": "hoàn toàn vì lợi ích chung, chống chủ nghĩa cá nhân",
+        "children": []
+       }
+      ]
+     },
+     {
+      "label": "Thương yêu con người, sống có tình nghĩa:",
+      "text": "kế thừa nhân nghĩa dân tộc; thương người nghèo khổ, bị áp bức; không có tình thương thì không thể nói đến cách mạng",
+      "children": []
+     },
+     {
+      "label": "Tinh thần quốc tế trong sáng:",
+      "text": "“bốn phương vô sản đều là anh em”; đoàn kết quốc tế vì mục tiêu chung của thời đại",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "B. 3 nguyên tắc xây dựng",
+    "text": "",
+    "children": [
+     {
+      "label": "Nói đi đôi với làm, nêu gương:",
+      "text": "chống đạo đức giả; cán bộ, đảng viên làm gương trước",
+      "children": []
+     },
+     {
+      "label": "Xây đi đôi với chống:",
+      "text": "xây là chính, chống để xây",
+      "children": []
+     },
+     {
+      "label": "Tu dưỡng suốt đời:",
+      "text": "tự giác, nhìn thẳng vào mình, kiên trì; tuổi trẻ đặc biệt quan trọng",
+      "children": []
+     }
+    ]
+   },
+   {
+    "label": "C. Liên hệ sinh viên",
+    "text": "",
+    "children": [
+     {
+      "label": "Thực trạng:",
+      "text": "đa số lành mạnh, năng động, có chí lập thân; một bộ phận mất phương hướng, dựa dẫm, sa vào tệ nạn",
+      "children": []
+     },
+     {
+      "label": "Học tập tấm gương HCM (5 điểm):",
+      "text": "trung hiếu; cần kiệm liêm chính; tin dân, nhân ái; ý chí nghị lực; nguyên tắc tu dưỡng",
+      "children": []
+     },
+     {
+      "label": "Nguyên tắc quan trọng nhất: nói đi đôi với làm.",
+      "text": "Nói nhiều làm ít, nói một đằng làm một nẻo = đạo đức giả, phản tác dụng",
+      "children": []
+     }
+    ]
+   }
+  ]
+ }
+]

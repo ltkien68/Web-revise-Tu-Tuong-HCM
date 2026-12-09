@@ -1,37 +1,29 @@
-// Xử lý chữ của đáp án: tách từ khóa [[...]] và so khớp câu trả lời người học gõ.
+// Tiện ích chữ: tách chữ đậm, xóa dấu **, chuẩn hóa để so khớp từ.
 
-/**
- * Tách chuỗi có đánh dấu [[từ khóa]] thành các đoạn.
- * @param {string} text  ví dụ "Năm [[1858]], Pháp xâm lược"
- * @returns {{text: string, key: boolean}[]}  key = true nếu là từ khóa
- */
-export function splitKeywords(text) {
+// Tách "a **b** c" thành [{text:"a ",bold:false},{text:"b",bold:true},...] để hiển thị <strong>
+export function splitBold(text) {
   return text
-    .split(/(\[\[.+?\]\])/)
-    .filter(Boolean)
-    .map((part) => (part.startsWith("[[") ? { text: part.slice(2, -2), key: true } : { text: part, key: false }));
+    .split("**")
+    .map((part, i) => ({ text: part, bold: i % 2 === 1 }))
+    .filter((s) => s.text);
 }
 
-/** Bỏ dấu [[ ]] để lấy chữ thuần. */
-export function plain(text) {
-  return text.replace(/\[\[(.+?)\]\]/g, "$1");
+// Bỏ dấu ** để lấy chữ thường
+export function stripMarks(text) {
+  return text.replace(/\*\*/g, "");
 }
 
-/**
- * Chuẩn hóa để so khớp: thống nhất dạng Unicode, chữ thường, bỏ ngoặc kép,
- * gộp khoảng trắng và dấu gạch. Vẫn giữ dấu tiếng Việt vì dấu là một phần kiến thức.
- */
-export function normalize(s) {
-  return s
-    .normalize("NFC")
-    .toLowerCase()
-    .replace(/["“”'‘’]/g, "")
-    .replace(/\s*[-–—]\s*/g, "-")
-    .replace(/\s+/g, " ")
-    .replace(/^[\s.,;:]+|[\s.,;:]+$/g, "");
+// Chuẩn hóa một từ để so khớp: NFC, chữ thường (giữ dấu tiếng Việt vì dấu đổi nghĩa)
+export function normalize(word) {
+  return word.normalize("NFC").toLowerCase();
 }
 
-/** Câu gõ có khớp đáp án không (không phân biệt hoa/thường, khoảng trắng thừa). */
-export function isCorrect(input, answer) {
-  return normalize(input) === normalize(answer);
+// Trộn mảng bằng Fisher–Yates (rng truyền vào để test được)
+export function shuffle(items, rng = Math.random) {
+  const a = [...items];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
 }

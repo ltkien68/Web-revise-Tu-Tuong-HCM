@@ -1,13 +1,9 @@
-"""Chuyển file Word đáp án thành JSON cho giao diện.
+"""Chuyển 2 file Word thành JSON cho giao diện.
 
 Chạy:  python scripts/build_content.py
-Vào:   content/dap-an.docx, content/keywords.json
-Ra:    frontend/src/data/questions.json
-
-Quy ước file Word (theo style):
-  Heading1 "Câu N" -> bắt đầu câu mới; style "question" -> đề bài
-  Heading2 -> đề mục lớn; Heading3 -> ý nhỏ; ListParagraph -> gạch đầu dòng; bảng -> bảng
-Từ khóa đục lỗ = chữ in đậm trong Word + danh sách trong keywords.json, đánh dấu bằng [[...]].
+Vào:   content/de-cuong.docx   (đề cương: câu hỏi + đáp án đầy đủ)
+       content/khung-xuong.docx (khung xương: ý chính từng câu)
+Ra:    frontend/src/data/syllabus.json, frontend/src/data/outline.json
 """
 import json
 import re
@@ -18,137 +14,151 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+QUESTION_COUNT = 11
 
 
-def run_is_bold(run):
-    # Chữ in đậm trong Word được coi là từ khóa (trừ khi w:val="0"/"false")
-    rpr = run.find(W + "rPr")
-    b = rpr.find(W + "b") if rpr is not None else None
-    return b is not None and b.get(W + "val") not in ("0", "false")
+def read_paragraphs(path):
+    """Đọc docx, trả về list đoạn: {style, level, runs:[(chữ, in đậm)]}."""
+    body = ET.fromstring(zipfile.ZipFile(path).read("word/document.xml")).find(W + "body")
+    out = []
+    for p in body.iter(W + "p"):
+        ppr = p.find(W + "pPr")
+        style, level = "", None
+        if ppr is not None:
+            s = ppr.find(W + "pStyle")
+            style = s.get(W + "val") if s is not None else ""
+            num = ppr.find(W + "numPr")
+            if num is not None:
+                il = num.find(W + "ilvl")
+                level = int(il.get(W + "val")) if il is not None else 0
+        runs = []
+        for r in p.iter(W + "r"):
+            t = "".join(x.text or "" for x in r.iter(W + "t"))
+            if not t:
+                continue
+            rpr = r.find(W + "rPr")
+            b = rpr.find(W + "b") if rpr is not None else None
+            bold = b is not None and b.get(W + "val") not in ("0", "false")
+            # Gộp các đoạn chữ liền nhau cùng kiểu (Word hay cắt nhỏ từng chữ)
+            if runs and runs[-1][1] == bold:
+                runs[-1] = (runs[-1][0] + t, bold)
+            else:
+                runs.append((t, bold))
+        if "".join(t for t, _ in runs).strip():
+            out.append({"style": style, "level": level, "runs": runs})
+    return out
 
 
-def para_text(p, mark_bold):
-    """Ghép chữ của đoạn; nếu mark_bold thì bọc phần in đậm bằng [[...]]."""
-    out = ""
-    for r in p.iter(W + "r"):
-        t = "".join(x.text or "" for x in r.iter(W + "t"))
-        out += f"[[{t}]]" if (t.strip() and mark_bold and run_is_bold(r)) else t
-    # Gộp các đoạn in đậm liền nhau: [[a]][[b]] -> [[ab]]
-    return out.replace("]][[", "").strip()
+def plain(para):
+    return re.sub(r"\s+", " ", "".join(t for t, _ in para["runs"])).strip()
 
 
-def para_style(p):
-    # Trả về (tên style, cấp gạch đầu dòng hoặc None)
-    ppr = p.find(W + "pPr")
-    if ppr is None:
-        return "", None
-    s = ppr.find(W + "pStyle")
-    num = ppr.find(W + "numPr")
-    level = None
-    if num is not None:
-        il = num.find(W + "ilvl")
-        level = int(il.get(W + "val")) if il is not None else 0
-    return (s.get(W + "val") if s is not None else ""), level
+def marked(para):
+    """Chữ của đoạn, phần in đậm bọc bằng **...**."""
+    s = "".join(f"**{t}**" if b and t.strip() else t for t, b in para["runs"])
+    return re.sub(r"\s+", " ", s.replace("****", "")).strip()
 
 
-def parse(docx_path):
-    body = ET.fromstring(zipfile.ZipFile(docx_path).read("word/document.xml")).find(W + "body")
-    questions, q, section = [], None, None
+def all_bold(para):
+    return all(b or not t.strip() for t, b in para["runs"])
 
-    def add(block):
-        # Khối nằm trước đề mục lớn đầu tiên thuộc một mục không tiêu đề
-        nonlocal section
-        if section is None:
-            section = {"heading": "", "blocks": []}
-            q["sections"].append(section)
-        section["blocks"].append(block)
 
-    for el in body:
-        if el.tag == W + "tbl":
-            if q:
-                rows = [[" ".join(para_text(p, False) for p in tc.iter(W + "p")).strip() for tc in tr.iter(W + "tc")]
-                        for tr in el.iter(W + "tr")]
-                add({"t": "table", "rows": rows})
-            continue
-        if el.tag != W + "p":
-            continue
-        style, level = para_style(el)
-        text = para_text(el, True)
-        if not text:
-            continue
-        if style == "Heading1":
-            m = re.match(r"Câu\s+(\d+)", text)
-            # Heading1 không phải "Câu N" (vd. Tài liệu tham khảo) kết thúc phần câu hỏi
-            q = {"id": int(m.group(1)), "title": "", "sections": []} if m else None
-            if q:
-                questions.append(q)
-            section = None
-        elif q is None:
-            continue
-        elif style == "question":
-            q["title"] = text
-        elif style == "Heading2":
-            section = {"heading": text, "blocks": []}
-            q["sections"].append(section)
-        elif style == "Heading3":
-            add({"t": "h3", "text": text})
-        elif level is not None:
-            add({"t": "li", "text": text, "level": level})
-        else:
-            add({"t": "p", "text": text})
+def build_syllabus(paras):
+    """Đề cương: cắt theo đề bài đánh số 1..11 (đoạn in đậm toàn bộ)."""
+    questions, expect = [], 1
+    i = 0
+    while i < len(paras):
+        p = paras[i]
+        text = plain(p)
+        m = re.match(rf"^{expect}\.\s*(.+)$", text)
+        # Đề bài thật: in đậm toàn bộ + đúng số thứ tự kế tiếp (tránh nhầm với mục con "1. 2. ...")
+        if m and all_bold(p) and expect <= QUESTION_COUNT:
+            title = m.group(1)
+            # Đề bài dài có thể bị ngắt thành nhiều đoạn in đậm đến khi gặp dấu "?"
+            while not title.endswith("?") and i + 1 < len(paras) and all_bold(paras[i + 1]) and len(plain(paras[i + 1])) > 20 and not re.match(r"^\d+\.", plain(paras[i + 1])):
+                i += 1
+                title += " " + plain(paras[i])
+            questions.append({"id": expect, "title": title, "blocks": []})
+            expect += 1
+        elif questions:
+            raw = marked(p)
+            # Gạch đầu dòng viết tay: "-", "+", "*" (không nhầm với ** của chữ đậm)
+            # Dấu có thể nằm trong chữ đậm ("**- KN:**") hoặc đứng ngoài ("- **KN:**")
+            bullet = re.match(r"^(\*\*)\s*(-|\+|\*)\s*", raw) or re.match(r"^()(-|\+|\*(?!\*))\s*", raw)
+            if bullet:
+                ind = 1 if bullet.group(2) == "+" else 0
+                rest = bullet.group(1) + raw[bullet.end():]
+                questions[-1]["blocks"].append({"t": "li", "text": rest, "ind": ind})
+            elif p["level"] is not None:
+                questions[-1]["blocks"].append({"t": "li", "text": raw, "ind": p["level"]})
+            else:
+                questions[-1]["blocks"].append({"t": "h" if all_bold(p) and len(raw) < 140 else "p", "text": raw})
+        i += 1
     return questions
 
 
-def mark_keywords(q, keywords):
-    """Bọc lần xuất hiện đầu tiên của mỗi từ khóa trong câu bằng [[...]]. Trả về từ khóa không tìm thấy."""
-    missing = []
-    for kw in keywords:
-        found = False
-        for sec in q["sections"]:
-            # Các ô chữ của câu theo thứ tự đọc: tiêu đề mục, khối, ô bảng
-            slots = [(sec, "heading")]
-            for b in sec["blocks"]:
-                if b["t"] == "table":
-                    slots += [(row, i) for row in b["rows"][1:] for i in range(len(row))]
-                else:
-                    slots.append((b, "text"))
-            for obj, key in slots:
-                text = obj[key]
-                # Bỏ qua chỗ đã nằm trong [[...]] để không đục lỗ lồng nhau
-                for m in re.finditer(re.escape(kw), text):
-                    before = text[: m.start()]
-                    if before.count("[[") == before.count("]]"):
-                        obj[key] = before + f"[[{kw}]]" + text[m.end():]
-                        found = True
-                        break
-                if found:
-                    break
-            if found:
-                break
-        if not found:
-            missing.append(kw)
-    return missing
+def build_outline(paras):
+    """Khung xương: Heading1 "Câu N. ..." + mẹo nhớ + cây ý (ListParagraph theo cấp)."""
+    questions, stack = [], []
+    for p in paras:
+        text = plain(p)
+        if p["style"] == "Heading1":
+            m = re.match(r"Câu\s+(\d+)\.?\s*(.*)", text)
+            if m:
+                questions.append({"id": int(m.group(1)), "title": m.group(2), "tip": "", "nodes": []})
+                stack = []
+            continue
+        if not questions:
+            continue
+        q = questions[-1]
+        # Phần tử đầu in đậm = nhãn; phần còn lại = nội dung
+        runs = p["runs"]
+        label, rest, in_label = "", "", True
+        for t, b in runs:
+            if in_label and (b or not t.strip()):
+                label += t
+            else:
+                in_label = False
+                rest += t
+        label, rest = re.sub(r"\s+", " ", label).strip(), re.sub(r"\s+", " ", rest).strip()
+        if p["level"] is None:
+            if label.startswith("Mẹo nhớ"):
+                q["tip"] = rest
+            continue
+        node = {"label": label, "text": rest, "children": []}
+        # Dùng ngăn xếp theo cấp để lồng ý con vào ý cha gần nhất
+        del stack[p["level"]:]
+        (stack[-1]["children"] if stack else q["nodes"]).append(node)
+        stack.append(node)
+    return questions
 
 
 def main():
-    questions = parse(ROOT / "content" / "dap-an.docx")
-    keywords = json.loads((ROOT / "content" / "keywords.json").read_text(encoding="utf-8"))
-    problems = []
-    for q in questions:
-        for kw in mark_keywords(q, keywords.get(str(q["id"]), [])):
-            problems.append(f"Câu {q['id']}: không thấy từ khóa {kw!r}")
-        # Tự kiểm tra: mỗi câu phải có đề bài, nội dung và cặp [[ ]] cân đối
-        dump = json.dumps(q, ensure_ascii=False)
-        if not q["title"] or not q["sections"] or dump.count("[[") != dump.count("]]"):
-            problems.append(f"Câu {q['id']}: thiếu đề bài/nội dung hoặc lệch [[ ]]")
-    out = ROOT / "frontend" / "src" / "data" / "questions.json"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(questions, ensure_ascii=False, indent=1), encoding="utf-8")
-    blanks = sum(json.dumps(q, ensure_ascii=False).count("[[") for q in questions)
-    print(f"{len(questions)} câu, {blanks} ô đục lỗ -> {out.relative_to(ROOT)}")
-    for p in problems:
-        print("LỖI:", p)
-    sys.exit(1 if problems or not questions else 0)
+    # Console Windows mặc định không in được tiếng Việt
+    sys.stdout.reconfigure(encoding="utf-8")
+    syllabus = build_syllabus(read_paragraphs(ROOT / "content" / "de-cuong.docx"))
+    outline = build_outline(read_paragraphs(ROOT / "content" / "khung-xuong.docx"))
+    errors = []
+    if len(syllabus) != QUESTION_COUNT:
+        errors.append(f"Đề cương có {len(syllabus)} câu, cần {QUESTION_COUNT}")
+    if [q["id"] for q in outline] != list(range(1, QUESTION_COUNT + 1)):
+        errors.append("Khung xương không đủ câu 1..11")
+    for q in syllabus:
+        if len(q["blocks"]) < 2:
+            errors.append(f"Đề cương câu {q['id']} gần như trống")
+    for q in outline:
+        if not q["nodes"] or not q["tip"]:
+            errors.append(f"Khung xương câu {q['id']} thiếu ý hoặc mẹo nhớ")
+    if errors:
+        print("\n".join(errors), file=sys.stderr)
+        sys.exit(1)
+    data = ROOT / "frontend" / "src" / "data"
+    data.mkdir(parents=True, exist_ok=True)
+    (data / "syllabus.json").write_text(json.dumps(syllabus, ensure_ascii=False, indent=1), encoding="utf-8")
+    (data / "outline.json").write_text(json.dumps(outline, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"OK: {len(syllabus)} câu đề cương, {len(outline)} câu khung xương")
+    for q in syllabus:
+        print(f"  {q['id']:>2}. {len(q['blocks']):>3} khối | {q['title'][:70]}")
 
 
 if __name__ == "__main__":
